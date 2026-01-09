@@ -1,11 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dice Roll Betting Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+    <section class="main-sect">
+        <h1>🎲 Dice Roll Betting Game</h1>
+
+        <div class="main-wrapper">
+            <span class="coins">Coins: 100</span>
+
+            <input type="number" class="bet-amount" placeholder="Input bet amount">
+
+            <div class="bet-types-btns">
+                <button class="bet-low-btn">Low</button>
+                <button class="bet-high-btn">High</button>
+                <button class="bet-exact-num-btn">Exact Number</button>
+            </div>
+
+            <input type="number" class="exact-num-input" placeholder="Input exact number" disabled>
+
+            <button class="roll-dice-btn">Roll Dice</button>
+
+            <div class="results">
+                <span class="rolled-num-result">The rolled number is 0</span>
+                <span class="coins-result">Won +0 coins</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
