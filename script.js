@@ -54,7 +54,12 @@ rollDiceBtn.addEventListener("click", () => {
     
     updateElementDisplay(coinsDisplay, `Coins: ${coins}`)
     updateElementDisplay(rolledNumResultDisplay, `The rolled number is ${diceRoll}`)
-    updateElementDisplay(coinsResultDisplay, `Won +${0} coins`)
+
+    if (coinsWon == 0){
+        updateElementDisplay(coinsResultDisplay, `Lost -${betAmount} coins`)
+    } else {
+        updateElementDisplay(coinsResultDisplay, `Won +${coinsWon} coins`)
+    }
 
     console.log(`${betAmount}, ${betType}, ${exactNumber}, ${diceRoll}, ${coinsWon}`)
     coinsWon = 0
