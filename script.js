@@ -15,6 +15,7 @@ let betAmount = 0
 let betType = ""
 let exactNumber = 0
 let diceRoll = 0
+let coinsWon = 0
 
 rollDiceBtn.addEventListener("click", () => {
     betAmount = Number(betAmountInput.value)
@@ -24,6 +25,7 @@ rollDiceBtn.addEventListener("click", () => {
     if (betType === "Low") {
         if (diceRoll >= 1 && diceRoll <= 3) {
             console.log("Win")
+            variableUpdater(coinsWon, )
             updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins += betAmount))
         } else {
             console.log("Lose")
@@ -46,6 +48,8 @@ rollDiceBtn.addEventListener("click", () => {
             updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins -= betAmount))
         }
     }
+        updateElementDisplay(rolledNumResultDisplay, `The rolled number is ${diceRoll}`)
+        updateElementDisplay(coinsResultDisplay, `Won +${0} coins`)
         console.log(betAmount + ", " + betType + ", " + exactNumber + ", " + diceRoll)
     })
 
