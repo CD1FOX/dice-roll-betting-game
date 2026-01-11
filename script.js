@@ -8,8 +8,8 @@ const rollDiceBtn = document.querySelector(".roll-dice-btn")
 const rolledNumResultDisplay = document.querySelector(".rolled-num-result")
 const coinsResultDisplay = document.querySelector(".coins-result")
 
-let Coins = 100
-updateElementDisplay(coinsDisplay, "Coins: " + Coins)
+let coins = 100
+updateElementDisplay(coinsDisplay, "Coins: " + coins)
 
 let betAmount = 0
 let betType = ""
@@ -20,38 +20,45 @@ let coinsWon = 0
 rollDiceBtn.addEventListener("click", () => {
     betAmount = Number(betAmountInput.value)
     exactNumber = Number(exactNumInput.value)
+
     diceRoll = randomNumberInt(1, 6)
+
+    coins -= betAmount
+    updateElementDisplay(coinsDisplay, `Coins: ${coins}`)
 
     if (betType === "Low") {
         if (diceRoll >= 1 && diceRoll <= 3) {
+            coinsWon = (betAmount * 2)
             console.log("Win")
-            variableUpdater(coinsWon, )
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins += betAmount))
         } else {
             console.log("Lose")
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins -= betAmount))
         }
     } else if (betType === "High") {
         if (diceRoll >= 4 && diceRoll <= 6) {
+            coinsWon = (betAmount * 2)
             console.log("Win")
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins += betAmount))
         } else {
             console.log("Lose")
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins -= betAmount))
         }
     } else {
         if (exactNumber == diceRoll) {
+            coinsWon = (betAmount * 6)
             console.log("Win")
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins += (betAmount * 6)))
         } else {
             console.log("Lose")
-            updateElementDisplay(coinsDisplay, "Coins: " + variableUpdater(Coins, Coins -= betAmount))
         }
     }
-        updateElementDisplay(rolledNumResultDisplay, `The rolled number is ${diceRoll}`)
-        updateElementDisplay(coinsResultDisplay, `Won +${0} coins`)
-        console.log(betAmount + ", " + betType + ", " + exactNumber + ", " + diceRoll)
-    })
+
+    coins += coinsWon
+    console.log(coins)
+    
+    updateElementDisplay(coinsDisplay, `Coins: ${coins}`)
+    updateElementDisplay(rolledNumResultDisplay, `The rolled number is ${diceRoll}`)
+    updateElementDisplay(coinsResultDisplay, `Won +${0} coins`)
+
+    console.log(`${betAmount}, ${betType}, ${exactNumber}, ${diceRoll}, ${coinsWon}`)
+    coinsWon = 0
+})
 
 betLowBtn.addEventListener("click", () => {
     betType = "Low"
@@ -74,10 +81,6 @@ function updateElementDisplay(element, display) {
 
 function disableElement(element, value) {
     element.disabled = value
-}
-
-function variableUpdater(variable, value) {
-    return variable = value
 }
 
 function randomNumberInt(min, max) {
